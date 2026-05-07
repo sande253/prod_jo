@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragrance Studio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/1.35.0/iconfont/tabler-icons.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/phases.css">
+    <link rel="stylesheet" href="/css/animations.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h1 class="fragrance-name" id="fragranceName" contenteditable="true">Untitled Fragrance</h1>
+        <div class="navbar-actions">
+            <button class="btn-icon" id="saveSession" title="Save session">
+                <i class="ti ti-device-floppy"></i>
+            </button>
+            <div class="phase-badge" id="phaseBadge">Inspiration</div>
+        </div>
+    </nav>
+
+    <!-- Stepper -->
+    <div class="stepper-container">
+        <div class="stepper" id="stepper">
+            <div class="step-line">
+                <div class="step-line-progress" id="stepProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-layout">
+        <div class="content-area">
+            <div id="phaseContainer"></div>
+        </div>
+
+        <!-- AI Assistant Sidebar (hidden by default) -->
+        <aside class="assistant-sidebar collapsed" id="assistantSidebar">
+            <div class="assistant-header">
+                <h3>AI Assistant</h3>
+                <button class="btn-icon" id="toggleSidebar" title="Close">
+                    <i class="ti ti-x"></i>
+                </button>
+            </div>
+            
+            <div class="api-key-input">
+                <div class="api-status">
+                    <i class="ti ti-check status-icon" id="keyStatus"></i>
+                    <span id="keyStatusText">API Connected</span>
+                </div>
+            </div>
+
+            <div class="chat-container" id="chatContainer"></div>
+
+            <div class="quick-chips" id="quickChips"></div>
+
+            <div class="composer-wrap">
+                <div class="composer-inner">
+                    <textarea id="chatInput" class="composer-textarea" placeholder="Ask anything..." rows="2"></textarea>
+                    <button class="send-btn" id="sendMessage">
+                        <i class="ti ti-send"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Formula Tray (sticky bottom) -->
+    <div class="formula-tray" id="formulaTray" style="display: none;">
+        <div class="tray-content">
+            <span class="ingredient-count">
+                <i class="ti ti-flask"></i>
+                <span id="ingredientCount">0</span> ingredients
+            </span>
+            <button class="btn btn-sm" id="viewFormula">View Formula</button>
+        </div>
+    </div>
+
+    <!-- Floating Chat Bubble -->
+    <button class="chat-bubble" id="chatBubble" title="AI Assistant">
+        <div class="chat-bubble-icon">✦</div>
+        <div class="chat-bubble-pulse"></div>
+    </button>
+
+    <!-- Restore Session Banner -->
+    <div class="restore-banner" id="restoreBanner" style="display: none;">
+        <div class="banner-content">
+            <i class="ti ti-clock-hour-4"></i>
+            <span>Previous session found</span>
+            <button class="btn btn-sm" id="restoreSession">Restore</button>
+            <button class="btn-icon" id="dismissBanner">
+                <i class="ti ti-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>

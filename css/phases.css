@@ -1,0 +1,1372 @@
+/* Phase Container */
+.phase {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.phase-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.75rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.phase-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+/* Phase 1: Inspiration */
+.accord-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2.5rem 0;
+}
+
+.accord-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, rgba(31,31,58,0.6) 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.olfactive-profile {
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    line-height: 1.9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.character-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+/* Phase 2: Ingredients */
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 1.5rem 0;
+}
+
+.ingredient-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: var(--shadow-card);
+}
+
+/* Subtle shimmer line at top on hover */
+.ingredient-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Radial glow from center on hover */
+.ingredient-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.ingredient-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-elevated);
+}
+
+.ingredient-card:hover::before {
+    opacity: 1;
+}
+
+.ingredient-card:hover::after {
+    opacity: 1;
+}
+
+.ingredient-card.added {
+    border-color: var(--accent-border);
+    background: var(--bg-overlay);
+}
+
+.ingredient-card.added::before {
+    opacity: 0.6;
+}
+
+/* Card content */
+.ingredient-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+}
+
+.ingredient-meta {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.ingredient-origin {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ingredient-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    min-height: 40px;
+    opacity: 0.9;
+}
+
+/* Add to formula button */
+.btn-add {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-add::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-soft);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.btn-add:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+}
+
+.btn-add:hover::before {
+    opacity: 1;
+}
+
+/* Added state */
+.btn-add.added {
+    border-color: var(--accent-border);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* Add animation — card entrance stagger */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ingredient-card:nth-child(1) {
+    animation: cardEntrance 0.35s ease forwards;
+}
+
+.ingredient-card:nth-child(2) {
+    animation: cardEntrance 0.35s 0.05s ease forwards;
+    opacity: 0;
+}
+
+.ingredient-card:nth-child(3) {
+    animation: cardEntrance 0.35s 0.1s ease forwards;
+    opacity: 0;
+}
+
+.ingredient-card:nth-child(4) {
+    animation: cardEntrance 0.35s 0.15s ease forwards;
+    opacity: 0;
+}
+
+.ingredient-card:nth-child(5) {
+    animation: cardEntrance 0.35s 0.2s ease forwards;
+    opacity: 0;
+}
+
+.ingredient-card:nth-child(6) {
+    animation: cardEntrance 0.35s 0.25s ease forwards;
+    opacity: 0;
+}
+
+.pairing-suggestions {
+    background: rgba(99, 102, 241, 0.05);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.suggestion-item {
+    padding: 1rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Phase 3: Notes Pyramid */
+.pyramid-container {
+    margin: 2rem 0;
+}
+
+.pyramid {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.pyramid-layer {
+    padding: 2rem;
+    min-height: 140px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-start;
+    transition: background 0.2s;
+}
+
+.pyramid-layer.drag-over {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.pyramid-top {
+    background: rgba(249, 115, 22, 0.1);
+    border-bottom: 2px solid rgba(249, 115, 22, 0.3);
+}
+
+.pyramid-heart {
+    background: rgba(16, 185, 129, 0.1);
+    border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+}
+
+.pyramid-base {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.pyramid-label {
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    margin-right: 1rem;
+    opacity: 0.7;
+}
+
+.staging-area {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    min-height: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.balance-score {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 2rem 0;
+}
+
+.score-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border: 4px solid;
+}
+
+.score-circle.excellent {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.score-circle.good {
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+.score-circle.poor {
+    border-color: #f87171;
+    color: #f87171;
+}
+
+/* Phase 4: Formula Balance */
+.formula-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 2.5rem 0;
+}
+
+.formula-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, rgba(31,31,58,0.5) 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.formula-row:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.formula-name {
+    flex: 0 0 200px;
+    font-weight: 500;
+}
+
+.formula-slider-container {
+    flex: 1;
+}
+
+.formula-value {
+    flex: 0 0 80px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 1.125rem;
+}
+
+.total-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-align: center;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.total-display.over {
+    color: #f87171;
+    border-color: #f87171;
+}
+
+.total-display.optimal {
+    color: #10b981;
+    border-color: #10b981;
+}
+
+.donut-chart-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.donut-chart {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.carrier-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.carrier-option {
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.carrier-option:hover {
+    border-color: var(--primary);
+}
+
+.carrier-option.selected {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+/* Concentration */
+.concentration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 2.5rem 0;
+}
+
+.concentration-card {
+    padding: 2.5rem;
+    cursor: pointer;
+}
+
+.concentration-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.concentration-details {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.longevity-bar {
+    height: 8px;
+    background: var(--bg-panel);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.longevity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #8b5cf6);
+    transition: width 0.5s ease;
+}
+
+.batch-calculator {
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.calculator-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.calculator-row:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding-top: 1rem;
+}
+
+/* Bottle Design */
+.bottle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2.5rem 0;
+}
+
+.bottle-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.bottle-svg {
+    width: 100%;
+    height: 180px;
+    margin-bottom: 1rem;
+}
+
+.tone-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.palette-selector {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.palette-option {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.palette-option:hover {
+    transform: scale(1.1);
+}
+
+.palette-option.selected {
+    border-color: white;
+    box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--primary);
+}
+
+.label-preview {
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.label-field {
+    margin-bottom: 1.5rem;
+}
+
+/* Sourcing */
+.sourcing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin: 2.5rem 0;
+}
+
+.sourcing-column h3 {
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.supplier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.supplier-card {
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, rgba(31,31,58,0.6) 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+.supplier-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.supplier-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.supplier-details {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.ifra-panel {
+    background: linear-gradient(135deg, rgba(74,222,128,0.05) 0%, rgba(16,185,129,0.08) 100%);
+    border: 1px solid rgba(74,222,128,0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.ifra-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+    color: #10b981;
+}
+
+.sample-request-panel {
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Navigation Buttons */
+.phase-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .accord-grid,
+    .ingredient-grid,
+    .bottle-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .concentration-grid,
+    .sourcing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .formula-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .formula-name,
+    .formula-value {
+        flex: 1;
+    }
+    
+    .split-panel-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .pyramid-panel {
+        position: relative;
+        top: 0;
+        max-height: none;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+    }
+}
+
+/* Flash animation for accepted changes */
+@keyframes flash-accepted {
+    0%, 100% {
+        background: linear-gradient(135deg, var(--bg-elevated) 0%, rgba(31,31,58,0.5) 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, rgba(74,222,128,0.15) 0%, rgba(74,222,128,0.08) 100%);
+        border-color: rgba(74,222,128,0.5);
+    }
+}
+
+.formula-row.flash-accepted {
+    animation: flash-accepted 1.2s ease;
+}
+
+
+/* Phase 2: Build Your Formula - Split Panel Layout */
+.split-panel-layout {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 3.5rem;
+    margin: 2.5rem 0;
+    max-width: 100%;
+    align-items: start;
+}
+
+.ingredient-browser {
+    min-width: 0;
+}
+
+.ingredient-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    margin-top: 1.5rem;
+}
+
+.ingredient-card-2col {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ingredient-card-2col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.ingredient-card-2col::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.ingredient-card-2col:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-elevated);
+}
+
+.ingredient-card-2col:hover::before {
+    opacity: 0.6;
+}
+
+.ingredient-card-2col:hover::after {
+    opacity: 1;
+}
+
+.ingredient-card-2col.added {
+    border-color: var(--teal-border);
+    background: var(--bg-overlay);
+}
+
+.ingredient-card-2col.added::before {
+    opacity: 0.8;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+}
+
+.layer-selector {
+    margin: 12px 0;
+    padding: 10px;
+    background: var(--bg-surface);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+}
+
+.layer-selector.nudge {
+    animation: nudgePulse 0.5s ease;
+    border-color: var(--accent-border);
+}
+
+@keyframes nudgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 0 4px var(--accent-glow); }
+}
+
+.layer-selector-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.layer-pills {
+    display: flex;
+    gap: 6px;
+}
+
+.layer-pill {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.layer-pill:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+}
+
+.layer-pill.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.ingredient-assigned {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.btn-remove {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    background: transparent;
+    color: var(--red);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-remove:hover {
+    background: var(--red-soft);
+    border-color: var(--red);
+}
+
+/* Pyramid Panel */
+.pyramid-panel {
+    position: sticky;
+    top: 140px;
+    height: fit-content;
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    background: linear-gradient(135deg, rgba(31,31,58,0.4) 0%, rgba(14,14,26,0.6) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.live-pyramid-container {
+    margin-bottom: 2rem;
+}
+
+.live-pyramid-container h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+
+.live-pyramid {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-base);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.pyramid-layer {
+    padding: 1.75rem;
+    min-height: 130px;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+}
+
+.pyramid-layer.drag-over {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--accent-border);
+    box-shadow: inset 0 0 0 2px var(--accent-border);
+}
+
+.pyramid-layer:last-child {
+    border-bottom: none;
+}
+
+.pyramid-layer-top {
+    background: linear-gradient(135deg, rgba(251,146,60,0.08) 0%, rgba(251,146,60,0.03) 100%);
+}
+
+.pyramid-layer-heart {
+    background: linear-gradient(135deg, rgba(74,222,128,0.08) 0%, rgba(74,222,128,0.03) 100%);
+}
+
+.pyramid-layer-base {
+    background: linear-gradient(135deg, rgba(124,106,245,0.08) 0%, rgba(124,106,245,0.03) 100%);
+}
+
+.pyramid-layer-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.pyramid-layer-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pyramid-ingredient-chip {
+    padding: 6px 12px;
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, rgba(31,31,58,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    cursor: move;
+    transition: all 0.2s;
+    user-select: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    font-weight: 500;
+}
+
+.pyramid-ingredient-chip:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, rgba(31,31,58,0.9) 100%);
+}
+
+.pyramid-ingredient-chip.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+/* Ghost ingredient suggestions */
+.pyramid-ingredient-ghost {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+.pyramid-ingredient-ghost:hover {
+    opacity: 1;
+    border-color: var(--accent-border);
+    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+.pyramid-empty {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding: 1.5rem;
+    opacity: 0.6;
+}
+
+/* Remove layer selector styles */
+.layer-selector {
+    display: none;
+}
+
+.balance-score-widget {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.balance-score-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.balance-score-value {
+    font-size: 3rem;
+    font-weight: 300;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+}
+
+.balance-score-value.excellent {
+    color: var(--green);
+    text-shadow: 0 0 20px rgba(74,222,128,0.3);
+}
+
+.balance-score-value.good {
+    color: var(--amber);
+    text-shadow: 0 0 20px rgba(251,191,36,0.3);
+}
+
+.balance-score-value.poor {
+    color: var(--red);
+    text-shadow: 0 0 20px rgba(248,113,113,0.3);
+}
+
+/* AI Guide Panel */
+.ai-guide-panel {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(31,31,58,0.6) 0%, rgba(14,14,26,0.8) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.ai-guide-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+.ai-guide-tips {
+    margin-bottom: 12px;
+    min-height: 60px;
+}
+
+.ai-guide-tip {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.ai-guide-tip::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(201,168,76,0.4);
+}
+
+.ai-guide-tip:last-child {
+    margin-bottom: 0;
+}
+
+/* Phase Actions (Sticky Navigation) */
+.phase-actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg-base) 80%, transparent);
+    padding: 2rem 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+}
+
+.phase-actions-left {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.phase-actions-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.phase-progress-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+}
+
+@media (max-width: 1200px) {
+    .split-panel-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .pyramid-panel {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-left: 0;
+        padding-top: 2rem;
+        margin-top: 2rem;
+    }
+}
+
+
+/* Phase 3: Formula Balance - Spider Graph */
+.spider-graph-container {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(31,31,58,0.3) 0%, rgba(14,14,26,0.5) 100%);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+#spiderGraph {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.metric-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.metric-pill {
+    padding: 6px 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.metric-pill span {
+    font-weight: 600;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+}
+
+.formula-value.value-amber {
+    color: var(--amber);
+}
+
+.formula-value.value-red {
+    color: var(--red);
+}
+
+/* IFRA Alerts - Redesigned */
+.ifra-alert {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid;
+}
+
+.ifra-alert--error {
+    background: rgba(248,113,113,0.06);
+    border-color: rgba(248,113,113,0.2);
+}
+
+.ifra-alert--warning {
+    background: rgba(251,191,36,0.06);
+    border-color: rgba(251,191,36,0.2);
+}
+
+.ifra-alert-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.ifra-alert-icon {
+    font-size: 16px;
+    color: var(--red);
+}
+
+.ifra-alert-ingredient {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.ifra-alert-current {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #f87171;
+    background: rgba(248,113,113,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.ifra-alert-limit {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.ifra-alert-body {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding-left: 26px;
+}
+
+.ifra-alert-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 26px;
+    flex-wrap: wrap;
+}
+
+.ifra-fix-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.ifra-fix-btn {
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: rgba(74,222,128,0.08);
+    border: 1px solid rgba(74,222,128,0.2);
+    color: #4ade80;
+}
+
+.ifra-fix-btn:hover {
+    background: rgba(74,222,128,0.15);
+}
+
+.ifra-fix-btn--alt {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.2);
+    color: #c9a84c;
+}
+
+
+/* Phase 5: Bottle Design - Named Palette Cards */
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin: 2rem 0;
+}
+
+.palette-card {
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, rgba(31,31,58,0.6) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.palette-card:hover,
+.palette-card.selected {
+    border-color: var(--accent-border);
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(31,31,58,0.8) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.palette-swatches {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.palette-swatches span {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.palette-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.palette-mood {
+    font-size: 11px;
+    color: var(--text-muted);
+}
